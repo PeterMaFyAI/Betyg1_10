@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Betygssimulator – kalibrering & meritvärde</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Betygssimulator</h1>
+        <p class="subtitle">Simulera nytt betygssystem med kalibrering & meritvärde.</p>
+      </div>
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> Detta är en simulator. Verkliga detaljer kan komma från
+        förordning/föreskrifter.
+      </div>
+    </header>
+
+    <main>
+      <section class="card hero">
+        <div class="hero-text">
+          <h2>Gruppnivå + elevnivå i ett och samma verktyg</h2>
+          <p>
+            Mata in ämnen, elevbetyg och provresultat. Välj kalibreringsmetod, justera
+            meritvärdets viktning och exportera resultat.
+          </p>
+          <button id="load-example" class="accent">Ladda exempeldata</button>
+        </div>
+        <div class="hero-placeholders">
+          <div class="image-placeholder" data-placeholder="1">
+            <span>Placeholder: lägg in bild här</span>
+            <input type="file" accept="image/*" />
+          </div>
+          <div class="image-placeholder" data-placeholder="2">
+            <span>Placeholder: lägg in bild här</span>
+            <input type="file" accept="image/*" />
+          </div>
+          <div class="image-placeholder" data-placeholder="3">
+            <span>Placeholder: lägg in bild här</span>
+            <input type="file" accept="image/*" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="group">Gruppinställningar</button>
+          <button class="tab-button" data-tab="subjects">Ämnen</button>
+          <button class="tab-button" data-tab="students">Elever</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-group">
+          <div class="form-grid">
+            <label>
+              Gruppnamn
+              <input type="text" id="group-name" placeholder="Ex. Programskola Alfa" />
+            </label>
+            <label>
+              Kalibreringsnivå
+              <select id="calibration-level">
+                <option value="skolenhet">Skolenhet</option>
+                <option value="programskola">Programskola</option>
+              </select>
+            </label>
+          </div>
+          <div class="slider-row">
+            <div>
+              <p class="label">Viktning för meritvärde</p>
+              <p class="muted">Justera förhållandet mellan betyg och prov.</p>
+            </div>
+            <div class="slider-control">
+              <input type="range" id="weight-slider" min="0" max="100" value="70" />
+              <div class="weight-output">
+                <span><strong id="weight-grade">70</strong>% betyg</span>
+                <span><strong id="weight-exam">30</strong>% prov</span>
+              </div>
+            </div>
+          </div>
+          <div class="method-card">
+            <h3>Kalibreringsmetod</h3>
+            <label class="radio-row">
+              <input type="radio" name="calibration" value="level" checked />
+              Endast nivå (linjär justering av medelvärde)
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="calibration" value="level-spread" />
+              Nivå + spridning (percentilbaserad matchning)
+            </label>
+            <p class="method-explainer" id="method-explainer"></p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-subjects">
+          <div class="subject-controls">
+            <input type="text" id="subject-input" placeholder="Nytt ämne" />
+            <button id="add-subject" class="accent">Lägg till ämne</button>
+          </div>
+          <ul id="subject-list" class="subject-list"></ul>
+        </div>
+
+        <div class="tab-panel" id="tab-students">
+          <div class="student-controls">
+            <button id="add-student" class="accent">Lägg till elev</button>
+            <button id="clear-students">Rensa elever</button>
+          </div>
+          <div class="table-scroll">
+            <table id="student-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card results">
+        <div class="results-header">
+          <div>
+            <h2>Resultat & analyser</h2>
+            <p class="muted">Sortera kolumner genom att klicka på rubrikerna.</p>
+          </div>
+          <div class="export-controls">
+            <button id="export-csv" class="accent">Exportera CSV</button>
+            <button id="copy-table">Kopiera som tabell</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table id="results-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="charts">
+          <div class="chart-card">
+            <h3>Histogram: råa betygsvärden & prov</h3>
+            <canvas id="hist-raw" width="420" height="240"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Histogram: kalibrerade betygsvärden & prov</h3>
+            <canvas id="hist-calibrated" width="420" height="240"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Spridning: rått betygsvärde vs prov</h3>
+            <canvas id="scatter" width="420" height="240"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Byggd för att testas lokalt och på GitHub Pages. Offline & helt utan externa bibliotek.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
